@@ -45,8 +45,10 @@ public class GenerateEclipseJdtApt extends PropertiesGeneratorTask<JdtApt> {
     EclipseJdtApt jdtAptModel = getJdtApt();
     jdtAptModel.getFile().getBeforeMerged().execute(jdtApt);
     jdtApt.setAptEnabled(jdtAptModel.isAptEnabled());
-    jdtApt.setGenSrcDir(layout.getProjectDirectory().file(jdtAptModel.getGenSrcDir().getAbsolutePath()).getAsFile().getPath());
-    jdtApt.setGenTestSrcDir(layout.getProjectDirectory().file(jdtAptModel.getGenTestSrcDir().getAbsolutePath()).getAsFile().getPath());
+    jdtApt.setGenSrcDir(layout.getProjectDirectory().getAsFile()
+      .toPath().relativize(jdtAptModel.getGenSrcDir().toPath()).toString());
+    jdtApt.setGenTestSrcDir(layout.getProjectDirectory().getAsFile()
+      .toPath().relativize(jdtAptModel.getGenTestSrcDir().toPath()).toString());
     jdtApt.setReconcileEnabled(jdtAptModel.isReconcileEnabled());
     jdtApt.getProcessorOptions().clear();
     if (jdtAptModel.getProcessorOptions() != null) {

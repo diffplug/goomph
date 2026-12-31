@@ -1,6 +1,8 @@
 # Goomph releases
 
 ## [Unreleased]
+### Fixed
+ - Fixes an issue in the Eclipse APT plugin where generated source directories are written as absolute paths
 
 ## [4.4.1] - 2025-10-15
 ### Fixed
